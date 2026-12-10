@@ -40,6 +40,7 @@ export default function MemberEditPage() {
       resource: 'members',
       action: 'edit',
       id: id as string,
+      redirect: 'show',
     },
   });
 
