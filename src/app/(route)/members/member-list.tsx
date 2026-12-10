@@ -263,7 +263,7 @@ export function MemberList({ fees }: MemberListProps) {
           return (
             <div className="flex items-center justify-end gap-2">
               {/* MESQUITA: pagamento de quotas como botao de icone */}
-              {!areFeesUpToDate(row.original.lastPaidYear) && hasUnpaidFee && (
+              {hasUnpaidFee && (
                 <Button
                   type="button"
                   variant="outline"

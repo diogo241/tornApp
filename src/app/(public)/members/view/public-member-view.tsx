@@ -117,11 +117,6 @@ export function PublicMemberView({ data }: PublicMemberViewProps) {
                     <h1 className="text-2xl font-semibold tracking-tight">
                       {data.member.name}
                     </h1>
-                    <Badge
-                      variant={data.member.active ? 'default' : 'destructive'}
-                    >
-                      {data.member.active ? 'Ativo' : 'Inativo'}
-                    </Badge>
                   </div>
                 </CardHeader>
                 <CardContent>
