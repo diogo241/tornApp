@@ -114,7 +114,7 @@ export function MemberShow({ fees }: MemberShowProps) {
                 </div>
                 <div>
                   <h4 className="text-sm font-medium mb-2">Estado</h4>
-                  <Badge variant={member.active ? 'secondary' : 'outline'}>
+                  <Badge variant={member.active ? 'default' : 'destructive'}>
                     {member.active ? 'Ativo' : 'Inativo'}
                   </Badge>
                 </div>

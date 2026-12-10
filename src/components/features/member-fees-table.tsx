@@ -13,6 +13,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { areFeesUpToDate } from '@lib/services/members/member.helpers';
 import type { FeePayment, MemberWithPayments } from '@lib/types';
 import { formatCurrency, formatDateTime } from '@lib/utils';
 import { useState } from 'react';
@@ -98,6 +99,7 @@ export function MemberFeesTable({ member, fees }: MemberFeesTableProps) {
   const [open, setOpen] = useState(false);
   const [selectedFeeId, setSelectedFeeId] = useState<string | undefined>();
   const rows = buildRows(fees, member.feePayments);
+  const canRegisterFee = !areFeesUpToDate(member.lastPaidYear);
 
   return (
     <Card id="cotas">
@@ -173,7 +175,7 @@ export function MemberFeesTable({ member, fees }: MemberFeesTableProps) {
                       {row.payment ? <MethodCell payment={row.payment} /> : '—'}
                     </TableCell>
                     <TableCell>
-                      {row.active && fee ? (
+                      {row.active && fee && (row.payment || canRegisterFee) ? (
                         <Button
                           type="button"
                           variant="outline"
